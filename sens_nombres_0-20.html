@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sens des nombres 0-20</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .level-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .level-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .activity-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .activity-card.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .visual-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 3px solid #f093fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .number-display {
+            font-size: 5em;
+            font-weight: bold;
+            color: #f5576c;
+        }
+
+        .dots-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 600px;
+        }
+
+        .dot {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            animation: popIn 0.3s;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .ten-frame {
+            display: grid;
+            grid-template-columns: repeat(5, 50px);
+            grid-template-rows: repeat(2, 50px);
+            gap: 8px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .ten-frame-cell {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .ten-frame-cell.filled {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .ten-frame-dot {
+            width: 30px;
+            height: 30px;
+            background: #2c3e50;
+            border-radius: 50%;
+        }
+
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .audio-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .stop-btn {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            color: white;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .question {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .option-btn {
+            padding: 20px;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            background: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #f093fb;
+            background: #fef5ff;
+            transform: scale(1.05);
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option-btn.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 3px solid #28a745;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 3px solid #dc3545;
+        }
+
+        .progress {
+            background: #ecf0f1;
+            height: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 100%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto 0;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .number-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .number-box {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            background: white;
+        }
+
+        .number-box.highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-color: #f5576c;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .number-display {
+                font-size: 3.5em;
+            }
+            
+            .dot {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .ten-frame {
+                grid-template-columns: repeat(5, 40px);
+                grid-template-rows: repeat(2, 40px);
+            }
+            
+            .ten-frame-cell {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Sens des nombres 0-20 🎯</h1>
+        <p class="subtitle">Activités mathématiques interactives</p>
+
+        <div class="level-selector">
+            <button class="level-btn active" onclick="selectLevel(1)">0-10 🌟</button>
+            <button class="level-btn" onclick="selectLevel(2)">11-20 🌟🌟</button>
+            <button class="level-btn" onclick="selectLevel(3)">Comparaison 🌟🌟🌟</button>
+        </div>
+
+        <!-- Niveau 1: Nombres 0-10 -->
+        <div id="level1" class="activity-card active">
+            <div class="progress">
+                <div class="progress-bar" id="progress1" style="width: 0%">0%</div>
+            </div>
+            <div class="score-display" id="score1">Score: 0/5</div>
+
+            <!-- Question 1 -->
+            <div class="question">
+                <div class="question-text">1. Combien y a-t-il de points? 🔵</div>
+                <div class="visual-box">
+                    <div class="dots-container" id="dots1"></div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(1, 1)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(1, 1, 2)">5</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 1, 1)">7</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 1, 2)">9</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 1, 2)">6</button>
+                </div>
+                <div class="feedback" id="feedback1-1"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <div class="question-text">2. Quel nombre vois-tu? 👀</div>
+                <div class="visual-box">
+                    <div class="number-display">3</div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(1, 2)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(1, 2, 1)">trois</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 2, 2)">treize</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 2, 2)">huit</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 2, 2)">trente</button>
+                </div>
+                <div class="feedback" id="feedback1-2"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <div class="question-text">3. Combien de cases sont remplies? 📊</div>
+                <div class="visual-box">
+                    <div class="ten-frame" id="tenframe1"></div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(1, 3)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(1, 3, 2)">3</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 3, 1)">5</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 3, 2)">7</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 3, 2)">10</button>
+                </div>
+                <div class="feedback" id="feedback1-3"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <div class="question-text">4. Quel nombre vient après 8? ➡️</div>
+                <div class="visual-box">
+                    <div class="number-line">
+                        <div class="number-box">6</div>
+                        <div class="number-box">7</div>
+                        <div class="number-box highlight">8</div>
+                        <div class="number-box">?</div>
+                        <div class="number-box">10</div>
+                    </div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(1, 4)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(1, 4, 2)">7</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 4, 1)">9</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 4, 2)">10</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 4, 2)">6</button>
+                </div>
+                <div class="feedback" id="feedback1-4"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <div class="question-text">5. Quel nombre représente "zéro"? 0️⃣</div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(1, 5)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(1, 5, 1)">0</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 5, 2)">1</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 5, 2)">10</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 5, 2)">O</button>
+                </div>
+                <div class="feedback" id="feedback1-5"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetLevel(1)">🔄 Recommencer</button>
+        </div>
+
+        <!-- Niveau 2: Nombres 11-20 -->
+        <div id="level2" class="activity-card">
+            <div class="progress">
+                <div class="progress-bar" id="progress2" style="width: 0%">0%</div>
+            </div>
+            <div class="score-display" id="score2">Score: 0/5</div>
+
+            <!-- Question 1 -->
+            <div class="question">
+                <div class="question-text">1. Combien de points au total? 🔵</div>
+                <div class="visual-box">
+                    <div class="dots-container" id="dots2"></div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(2, 1)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(2, 1, 2)">11</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 1, 2)">13</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 1, 1)">15</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 1, 2)">17</button>
+                </div>
+                <div class="feedback" id="feedback2-1"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <div class="question-text">2. Quel nombre représente "dix-huit"? 🔢</div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(2, 2)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(2, 2, 2)">8</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 2, 1)">18</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 2, 2)">80</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 2, 2)">10</button>
+                </div>
+                <div class="feedback" id="feedback2-2"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <div class="question-text">3. Combien de cases sont remplies? 📊</div>
+                <div class="visual-box">
+                    <div class="ten-frame" id="tenframe2a"></div>
+                    <div class="ten-frame" id="tenframe2b"></div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(2, 3)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(2, 3, 2)">10</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 3, 2)">11</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 3, 1)">13</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 3, 2)">15</button>
+                </div>
+                <div class="feedback" id="feedback2-3"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <div class="question-text">4. Quel nombre vient avant 17? ⬅️</div>
+                <div class="visual-box">
+                    <div class="number-line">
+                        <div class="number-box">14</div>
+                        <div class="number-box">15</div>
+                        <div class="number-box">?</div>
+                        <div class="number-box highlight">17</div>
+                        <div class="number-box">18</div>
+                    </div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(2, 4)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(2, 4, 2)">15</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 4, 1)">16</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 4, 2)">18</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 4, 2)">14</button>
+                </div>
+                <div class="feedback" id="feedback2-4"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <div class="question-text">5. Combien font 10 + 10? ➕</div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(2, 5)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(2, 5, 2)">10</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 5, 2)">11</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 5, 1)">20</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 5, 2)">100</button>
+                </div>
+                <div class="feedback" id="feedback2-5"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetLevel(2)">🔄 Recommencer</button>
+        </div>
+
+        <!-- Niveau 3: Comparaison -->
+        <div id="level3" class="activity-card">
+            <div class="progress">
+                <div class="progress-bar" id="progress3" style="width: 0%">0%</div>
+            </div>
+            <div class="score-display" id="score3">Score: 0/5</div>
+
+            <!-- Question 1 -->
+            <div class="question">
+                <div class="question-text">1. Quel nombre est plus grand: 12 ou 8? 📈</div>
+                <div class="visual-box">
+                    <div class="number-display" style="color: #667eea;">12</div>
+                    <div style="font-size: 3em; margin: 0 20px;">VS</div>
+                    <div class="number-display" style="color: #f5576c;">8</div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(3, 1)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(3, 1, 1)">12</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 1, 2)">8</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 1, 2)">Égaux</button>
+                </div>
+                <div class="feedback" id="feedback3-1"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <div class="question-text">2. Quel nombre est plus petit: 15 ou 19? 📉</div>
+                <div class="visual-box">
+                    <div class="number-display" style="color: #667eea;">15</div>
+                    <div style="font-size: 3em; margin: 0 20px;">VS</div>
+                    <div class="number-display" style="color: #f5576c;">19</div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(3, 2)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(3, 2, 1)">15</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 2, 2)">19</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 2, 2)">Égaux</button>
+                </div>
+                <div class="feedback" id="feedback3-2"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <div class="question-text">3. Combien manque-t-il pour faire 10? ❓</div>
+                <div class="visual-box">
+                    <div class="ten-frame" id="tenframe3"></div>
+                    <div style="font-size: 2em; margin-left: 20px;">7 + ? = 10</div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(3, 3)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(3, 3, 2)">2</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 3, 1)">3</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 3, 2)">4</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 3, 2)">7</button>
+                </div>
+                <div class="feedback" id="feedback3-3"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <div class="question-text">4. Quel nombre est entre 11 et 13? ↔️</div>
+                <div class="visual-box">
+                    <div class="number-line">
+                        <div class="number-box">10</div>
+                        <div class="number-box highlight">11</div>
+                        <div class="number-box">?</div>
+                        <div class="number-box highlight">13</div>
+                        <div class="number-box">14</div>
+                    </div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(3, 4)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(3, 4, 2)">10</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 4, 2)">11</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 4, 1)">12</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 4, 2)">14</button>
+                </div>
+                <div class="feedback" id="feedback3-4"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <div class="question-text">5. Combien y a-t-il de dizaines dans 20? 🔟</div>
+                <div class="visual-box">
+                    <div class="ten-frame" id="tenframe3a" style="margin-right: 20px;"></div>
+                    <div class="ten-frame" id="tenframe3b"></div>
+                </div>
+                <div class="audio-controls">
+                    <button class="audio-btn play-btn" onclick="readQuestion(3, 5)">
+                        <span>🔊</span> Écouter
+                    </button>
+                </div>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(3, 5, 2)">0</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 5, 2)">1</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 5, 1)">2</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 5, 2)">20</button>
+                </div>
+                <div class="feedback" id="feedback3-5"></div>
+            </div>
+
+            <button class="reset-btn" onclick="resetLevel(3)">🔄 Recommencer</button>
+        </div>
+    </div>
+
+    <script>
+        let scores = {1: 0, 2: 0, 3: 0};
+        let totals = {1: 5, 2: 5, 3: 5};
+        let answered = {1: [], 2: [], 3: []};
+        let currentUtterance = null;
+
+        // Questions audio text
+        const questions = {
+            1: {
+                1: "Question 1. Combien y a-t-il de points?",
+                2: "Question 2. Quel nombre vois-tu?",
+                3: "Question 3. Combien de cases sont remplies?",
+                4: "Question 4. Quel nombre vient après huit?",
+                5: "Question 5. Quel nombre représente zéro?"
+            },
+            2: {
+                1: "Question 1. Combien de points au total?",
+                2: "Question 2. Quel nombre représente dix-huit?",
+                3: "Question 3. Combien de cases sont remplies?",
+                4: "Question 4. Quel nombre vient avant dix-sept?",
+                5: "Question 5. Combien font dix plus dix?"
+            },
+            3: {
+                1: "Question 1. Quel nombre est plus grand: douze ou huit?",
+                2: "Question 2. Quel nombre est plus petit: quinze ou dix-neuf?",
+                3: "Question 3. Combien manque-t-il pour faire dix? Sept plus combien égale dix?",
+                4: "Question 4. Quel nombre est entre onze et treize?",
+                5: "Question 5. Combien y a-t-il de dizaines dans vingt?"
+            }
+        };
+
+        function selectLevel(level) {
+            document.querySelectorAll('.level-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.activity-card').forEach(card => card.classList.remove('active'));
+            document.getElementById('level' + level).classList.add('active');
+
+            stopReading();
+        }
+
+        function createDots(containerId, count) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.style.animationDelay = (i * 0.05) + 's';
+                container.appendChild(dot);
+            }
+        }
+
+        function createTenFrame(containerId, filled) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'ten-frame-cell';
+                if (i < filled) {
+                    cell.classList.add('filled');
+                    const dot = document.createElement('div');
+                    dot.className = 'ten-frame-dot';
+                    cell.appendChild(dot);
+                }
+                container.appendChild(cell);
+            }
+        }
+
+        // Initialize visuals
+        createDots('dots1', 7);
+        createTenFrame('tenframe1', 5);
+        createDots('dots2', 15);
+        createTenFrame('tenframe2a', 10);
+        createTenFrame('tenframe2b', 3);
+        createTenFrame('tenframe3', 7);
+        createTenFrame('tenframe3a', 10);
+        createTenFrame('tenframe3b', 10);
+
+        function readQuestion(level, questionNum) {
+            stopReading();
+            
+            const text = questions[level][questionNum];
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'fr-FR';
+            currentUtterance.rate = 0.8;
+            currentUtterance.pitch = 1.1;
+            
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        function stopReading() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+        }
+
+        function checkAnswer(level, questionNum, answerType) {
+            const questionKey = `${level}-${questionNum}`;
+            
+            if (answered[level].includes(questionNum)) {
+                return;
+            }
+
+            const feedback = document.getElementById(`feedback${questionKey}`);
+            const options = event.target.parentElement.querySelectorAll('.option-btn');
+            
+            options.forEach(btn => btn.disabled = true);
+            
+            if (answerType === 1) {
+                event.target.classList.add('correct');
+                const encouragements = [
+                    '✅ Bravo! C\'est exact!',
+                    '✅ Excellent travail!',
+                    '✅ Super! Tu as trouvé!',
+                    '✅ Parfait! Continue!',
+                    '✅ Génial! Bonne réponse!'
+                ];
+                feedback.textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+                feedback.className = 'feedback success show';
+                scores[level]++;
+            } else {
+                event.target.classList.add('incorrect');
+                feedback.textContent = '❌ Pas tout à fait! Observe bien et réessaie.';
+                feedback.className = 'feedback error show';
+            }
+
+            answered[level].push(questionNum);
+            updateProgress(level);
+        }
+
+        function updateProgress(level) {
+            const progress = (answered[level].length / totals[level]) * 100;
+            const progressBar = document.getElementById(`progress${level}`);
+            const scoreDisplay = document.getElementById(`score${level}`);
+            
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = Math.round(progress) + '%';
+            scoreDisplay.textContent = `Score: ${scores[level]}/${totals[level]}`;
+
+            if (answered[level].length === totals[level]) {
+                setTimeout(() => {
+                    const percentage = (scores[level] / totals[level]) * 100;
+                    let message = '';
+                    if (percentage === 100) {
+                        message = '🎉 Parfait! Tu es un champion des mathématiques! 🏆';
+                    } else if (percentage >= 80) {
+                        message = '⭐ Excellent! Tu maîtrises bien les nombres! 👏';
+                    } else if (percentage >= 60) {
+                        message = '👍 Bien joué! Continue de pratiquer! 💪';
+                    } else {
+                        message = '📚 Continue tes efforts! Tu vas y arriver! 🌟';
+                    }
+                    alert(message);
+                }, 500);
+            }
+        }
+
+        function resetLevel(level) {
+            scores[level] = 0;
+            answered[level] = [];
+            
+            const levelDiv = document.getElementById(`level${level}`);
+            const options = levelDiv.querySelectorAll('.option-btn');
+            const feedbacks = levelDiv.querySelectorAll('.feedback');
+            
+            options.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'incorrect');
+            });
+            
+            feedbacks.forEach(fb => {
+                fb.classList.remove('show');
+            });
+            
+            updateProgress(level);
+            stopReading();
+        }
+
+        window.addEventListener('beforeunload', stopReading);
+    </script>
+</body>
+</html>
